@@ -6,7 +6,7 @@ import './App.css'
 // AI SERVICE API CONFIGURATION
 // =========================================
 
-const AI_API_URL = 'http://127.0.0.1:8000'
+const AI_API_URL = 'https://voxai-ai-service.onrender.com'
 
 // =========================================
 // SPRING BOOT BACKEND API CONFIGURATION
