@@ -1,0 +1,822 @@
+/* =========================================
+  DASHBOARD MAIN LAYOUT
+========================================= */
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+
+/* =========================================
+  SIDEBAR STYLING
+========================================= */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #111827;
+  padding: 30px 20px;
+  border-right: 1px solid #263449;
+}
+
+/* VoxAI Logo */
+
+.sidebar h2 {
+  color: #38bdf8;
+  font-size: 28px;
+  margin-bottom: 45px;
+}
+
+/* Sidebar Navigation Layout */
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Sidebar Navigation Links */
+
+.sidebar nav a {
+  text-decoration: none;
+  color: #94a3b8;
+  padding: 14px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+/* Sidebar Hover and Active Link */
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #1e3a5f;
+  color: #38bdf8;
+}
+
+
+/* =========================================
+ MAIN CONTENT AREA
+========================================= */
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+
+/* =========================================
+   DASHBOARD HEADER / TOPBAR
+========================================= */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+/* =========================================
+  HEADER ACTIONS AND BUTTONS
+========================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Common Styling for Both Buttons */
+
+.header-actions button {
+  min-width: 145px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* New Recording Button */
+
+.header-actions button:not(.theme-button) {
+  background: #0284c7;
+  color: white;
+}
+
+/* Light Mode Button */
+
+.theme-button {
+  background: #334155;
+  color: #f8fafc;
+  border-color: #475569 !important;
+}
+
+/* Button Hover Effects */
+
+.header-actions button:hover {
+  opacity: 0.85;
+}
+
+/* =========================================
+   WELCOME SECTION
+========================================= */
+
+.welcome {
+  margin-bottom: 35px;
+}
+
+/* Welcome Heading */
+
+.welcome h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+/* Welcome Description */
+
+.welcome p {
+  color: #94a3b8;
+}
+
+
+/* =========================================
+  DASHBOARD STATISTICS CARDS
+========================================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+/* Individual Statistics Card */
+
+.stat-card {
+  background: #1e293b;
+  padding: 25px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+/* Statistics Card Title */
+
+.stat-card h3 {
+  color: #94a3b8;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+/* Statistics Card Value */
+
+.stat-card h1 {
+  color: #38bdf8;
+  font-size: 30px;
+}
+
+
+/* =========================================
+   RECENT TRANSCRIPTIONS SECTION
+========================================= */
+
+.recent-section {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 25px;
+  min-height: 180px;
+}
+
+/* Recent Transcriptions Heading */
+
+.recent-section h2 {
+  margin-bottom: 20px;
+}
+
+/* Recent Transcriptions Description */
+
+.recent-section p {
+  color: #94a3b8;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* Reduce Sidebar Width */
+
+  .sidebar {
+    width: 180px;
+    padding: 20px 12px;
+  }
+
+  /* Reduce Main Content Padding */
+
+  .main-content {
+    padding: 20px;
+  }
+
+  /* Display Statistics Cards Vertically */
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE HEADER
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* Allow Header Items to Wrap */
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  /* Header Actions Full Width */
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  /* Responsive Header Buttons */
+
+  .header-actions button {
+    flex: 1;
+  }
+}
+
+/* =========================================
+  DARK THEME COLORS
+========================================= */
+
+.dashboard.dark-theme {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.dark-theme .sidebar {
+  background: #111827;
+  border-color: #263449;
+}
+
+.dark-theme .stat-card,
+.dark-theme .recent-section {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+/* =========================================
+   LIGHT THEME COLORS
+========================================= */
+
+.dashboard.light-theme {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.light-theme .sidebar {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.light-theme .sidebar h2 {
+  color: #0284c7;
+}
+
+.light-theme .sidebar nav a {
+  color: #475569;
+}
+
+.light-theme .sidebar nav a:hover,
+.light-theme .sidebar nav a.active {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.light-theme .stat-card,
+.light-theme .recent-section {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.light-theme .stat-card h3,
+.light-theme .welcome p,
+.light-theme .recent-section p {
+  color: #64748b;
+}
+
+.light-theme .stat-card h1 {
+  color: #0284c7;
+}
+
+.light-theme .theme-button {
+  background: #e2e8f0;
+  color: #0f172a;
+  border-color: #cbd5e1 !important;
+}
+
+/* =========================================
+   THEME TRANSITION EFFECT
+========================================= */
+
+.dashboard,
+.sidebar,
+.stat-card,
+.recent-section {
+  transition: background 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* =========================================
+   RECORDING SCREEN
+========================================= */
+
+.recording-panel {
+  max-width: 750px;
+  margin: 50px auto;
+  padding: 45px 25px;
+  text-align: center;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+}
+
+.recording-panel h1 {
+  margin-bottom: 12px;
+}
+
+.recording-panel p {
+  color: #94a3b8;
+  margin-bottom: 25px;
+}
+
+.recording-placeholder {
+  width: 130px;
+  height: 130px;
+  margin: 35px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  background: #0c4a6e;
+  border-radius: 50%;
+}
+
+.light-theme .recording-panel {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.light-theme .recording-panel p {
+  color: #64748b;
+}
+
+/* =========================================
+    BACK TO DASHBOARD BUTTON
+========================================= */
+
+.back-button {
+  min-width: 145px;
+  height: 44px;
+  padding: 0 18px;
+  background: #0284c7;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.back-button:hover {
+  background: #0369a1;
+  opacity: 0.9;
+}
+
+/* =========================================
+  RECORDING TIMER
+========================================= */
+
+.recording-timer {
+  font-size: 42px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin: 25px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+    RECORDING BUTTONS
+========================================= */
+
+.recording-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.recording-controls button {
+  min-width: 145px;
+  height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.recording-controls button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.start-button,
+.resume-button {
+  background: #0284c7;
+}
+
+.pause-button {
+  background: #d97706;
+}
+
+.stop-button {
+  background: #dc2626;
+}
+
+/* =========================================
+  RECORDING ACTIVE ANIMATION
+========================================= */
+
+.recording-active {
+  animation: recordingPulse 1.5s infinite;
+}
+
+@keyframes recordingPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  }
+
+  70% {
+    box-shadow: 0 0 0 20px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* =========================================
+    AUDIO PLAYBACK
+========================================= */
+
+.audio-playback {
+  margin-top: 35px;
+  padding: 20px;
+  background: rgba(100, 116, 139, 0.12);
+  border-radius: 12px;
+}
+
+.audio-playback h3 {
+  margin-bottom: 15px;
+}
+
+.audio-playback audio {
+  width: 100%;
+  max-width: 450px;
+}
+
+/* =========================================
+   LANGUAGE SELECTION
+========================================= */
+
+.language-selection {
+  max-width: 350px;
+  margin: 25px auto;
+  text-align: left;
+}
+
+.language-selection label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.language-selection select {
+  width: 100%;
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.light-theme .language-selection select {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.language-selection select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   AI TRANSCRIPTION SECTION
+========================================= */
+
+.transcription-section {
+  width: 100%;
+  max-width: 850px;
+  margin: 35px auto 0;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.transcription-section h3 {
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.transcription-result {
+  padding: 20px;
+  border-radius: 10px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.transcription-result p {
+  margin: 0;
+}
+
+.transcription-loading {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.transcription-error {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.transcription-placeholder {
+  opacity: 0.65;
+}
+
+/* Light Theme */
+
+.light-theme .transcription-section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.light-theme .transcription-result {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+/* =========================================
+   TRANSCRIPTION DETAILS POPUP
+========================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* POPUP CONTAINER */
+
+.modal-content {
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: 16px;
+  background: var(--card-bg, #ffffff);
+  color: var(--text-color, #222222);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* POPUP HEADINGS */
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.modal-content h3 {
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* COMPLETE TRANSCRIPT */
+
+.details-transcript {
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.details-transcript h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.details-transcript p {
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* TRANSCRIPTION INFORMATION */
+
+.modal-content .history-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+/* CLOSE BUTTON */
+
+.modal-content > button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #635bff;
+  color: white;
+  font-weight: 600;
+}
+
+.modal-content > button:hover {
+  opacity: 0.85;
+}
+
+/* VIEW DETAILS BUTTON */
+
+.view-details-btn {
+  margin-top: 15px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #635bff;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.view-details-btn:hover {
+  opacity: 0.85;
+}
+
+/* =========================================
+   DELETE TRANSCRIPTION BUTTON
+========================================= */
+
+.delete-transcription-btn {
+  margin-top: 15px;
+  margin-left: 10px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #dc3545;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.delete-transcription-btn:hover {
+  background: #b02a37;
+  opacity: 0.9;
+}
+
+/* =========================================
+   EDIT TRANSCRIPTION POPUP
+========================================= */
+
+.edit-transcription-btn {
+  margin-top: 15px;
+  margin-left: 10px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #f0ad4e;
+  color: #222;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-transcription-btn:hover {
+  background: #d9952e;
+}
+
+/* EDIT POPUP INPUT FIELDS */
+
+.modal-content label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+.modal-content textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* EDIT POPUP BUTTONS */
+
+.modal-content button {
+  margin-right: 10px;
+  margin-top: 10px;
+}
+/* =========================================
+   LIVE TRANSCRIPTION SECTION
+========================================= */
+
+.live-transcription {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #22c55e;
+  border-radius: 12px;
+  background: rgba(34, 197, 94, 0.08);
+  text-align: left;
+}
+
+.live-transcription h4 {
+  margin-bottom: 12px;
+  color: #22c55e;
+  font-size: 16px;
+}
+
+.live-transcription p {
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.live-transcription small {
+  display: block;
+  margin-top: 10px;
+  color: #22c55e;
+}
