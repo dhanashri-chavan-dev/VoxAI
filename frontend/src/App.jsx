@@ -12,7 +12,7 @@ const AI_API_URL = 'http://127.0.0.1:8000'
 // SPRING BOOT BACKEND API CONFIGURATION
 // =========================================
 
-const BACKEND_API_URL = 'http://localhost:8080/api'
+const BACKEND_API_URL = 'https://voxai-backend-r1y3.onrender.com/api'
 
 // =========================================
 // FORMAT RECORDING TIMER
