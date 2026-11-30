@@ -22,12 +22,15 @@ app = FastAPI(
 )
 
 # =========================================
-# ENABLE FRONTEND CONNECTION
+# ENABLE LOCAL AND PRODUCTION FRONTEND
 # =========================================
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://voxai-frontend.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]

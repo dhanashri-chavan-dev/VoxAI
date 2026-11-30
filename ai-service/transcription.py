@@ -8,10 +8,10 @@ from faster_whisper import WhisperModel
 print("Loading VoxAI speech recognition model...")
 
 model = WhisperModel(
-    "medium",
+    "tiny",
     device="cpu",
     compute_type="int8",
-    cpu_threads=4,
+    cpu_threads=2,
     num_workers=1
 )
 
