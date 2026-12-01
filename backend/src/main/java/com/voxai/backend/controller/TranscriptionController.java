@@ -18,7 +18,10 @@ import org.springframework.data.domain.Page;
 
 @RestController
 @RequestMapping("/api/transcriptions")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://voxai-frontend.vercel.app"
+})
 public class TranscriptionController {
 
     // =========================================
